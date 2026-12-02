@@ -64,7 +64,7 @@ url = "2"
 
 # Native Rust AI / ML (ONNX Runtime + HF Tokenizers + Offline Reverse Geocoder)
 ort = "2.0.0-rc.10"
-tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
 reverse_geocoder = "4.1"
 
 # Internal crates
