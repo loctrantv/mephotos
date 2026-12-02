@@ -88,8 +88,22 @@ impl AppConfig {
             .map(|v| matches!(v.to_lowercase().as_str(), "1" | "true" | "yes"))
             .unwrap_or(true);
 
-        let api_bind_addr = env::var("API_BIND_ADDR")
-            .unwrap_or_else(|_| "0.0.0.0:3000".to_string());
+        // API_BIND_ADDR (full "ip:port") overrides; otherwise listen on all interfaces at API_PORT.
+        let api_bind_addr = match env::var("API_BIND_ADDR").ok().filter(|v| !v.trim().is_empty()) {
+            Some(addr) => addr.trim().to_string(),
+            None => {
+                let port: u16 = env::var("API_PORT")
+                    .ok()
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|v| v.trim().parse())
+                    .transpose()
+                    .map_err(|_| {
+                        AppError::Internal("API_PORT must be a number (1-65535)".to_string())
+                    })?
+                    .unwrap_or(3000);
+                format!("0.0.0.0:{port}")
+            }
+        };
 
         let max_upload_bytes = env::var("MAX_UPLOAD_BYTES")
             .ok()

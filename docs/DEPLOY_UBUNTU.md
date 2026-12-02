@@ -2,7 +2,7 @@
 
 - **Backend trên Ubuntu Server (Docker Compose — 2 container):**
   - `postgres`: PostgreSQL 16 + `pgvector`
-  - `mephotos`: 1 tiến trình Rust hợp nhất (**HTTP API + Background Worker + AI/ML ONNX Runtime + FFmpeg**), lắng nghe tại `127.0.0.1:3000`.
+  - `mephotos`: 1 tiến trình Rust hợp nhất (**HTTP API + Background Worker + AI/ML ONNX Runtime + FFmpeg**), lắng nghe tại `127.0.0.1:<API_PORT>` (mặc định 3000).
 - **Frontend trên Cloudflare Pages (`frontend/`):** Build tĩnh Vite, gọi API về máy chủ Ubuntu qua `VITE_API_BASE_URL`.
 
 ---
@@ -18,7 +18,7 @@ nano .env
 ```
 
 Các biến chính:
-- `API_BIND_IP=127.0.0.1`, `API_PORT=3000`
+- `API_BIND_IP=127.0.0.1`, `API_PORT=3000` *(đổi cổng thì sửa cả `proxy_pass` trong Nginx)*
 - `HOST_STORAGE_DIR=/opt/mephotos/data/storage` *(không đặt trong `/root/` để `www-data` đọc được)*
 - `HOST_PGDATA_DIR=/opt/mephotos/data/pgdata`
 - `HOST_ML_CACHE_DIR=/opt/mephotos/data/ml_cache`
