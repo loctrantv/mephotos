@@ -1,0 +1,35 @@
+services:
+  postgres-test:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: mephotos
+      POSTGRES_PASSWORD: mephotos_test
+      POSTGRES_DB: mephotos_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mephotos -d mephotos_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  rust-dev:
+    image: rust:1-trixie
+    working_dir: /app
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://mephotos:mephotos_test@postgres-test:5432/mephotos_test
+      CARGO_TARGET_DIR: /cargo-target
+      RUST_BACKTRACE: "1"
+    volumes:
+      - .:/app
+      - mephotos_cargo_registry:/usr/local/cargo/registry
+      - mephotos_cargo_git:/usr/local/cargo/git
+      - mephotos_cargo_target:/cargo-target
+
+volumes:
+  mephotos_cargo_registry:
+  mephotos_cargo_git:
+  mephotos_cargo_target:

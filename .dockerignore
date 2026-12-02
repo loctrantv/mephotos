@@ -1,0 +1,9 @@
+target/
+data/
+pgdata/
+frontend/
+deploy/
+docs/
+.github/
+.git/
+.env

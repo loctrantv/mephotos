@@ -1,0 +1,31 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# Runtime data (photos, database, ML models cache, imports)
+data/
+pgdata/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+.wrangler/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
