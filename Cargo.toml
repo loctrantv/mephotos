@@ -48,7 +48,7 @@ argon2 = "0.5"
 jsonwebtoken = "9"
 nanoid = "0.4"
 hex = "0.4"
-base64 = "0.22"
+base64 = "0.23"
 mime_guess = "2"
 
 # Config, Observability & Error Handling

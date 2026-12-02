@@ -1693,6 +1693,148 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "mephotos-api"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "axum",
+ "base64 0.23.1",
+ "bytes",
+ "chrono",
+ "dotenvy",
+ "futures-util",
+ "hex",
+ "jsonwebtoken",
+ "mephotos-core",
+ "mephotos-db",
+ "mephotos-ml",
+ "mephotos-storage",
+ "mephotos-worker",
+ "mime_guess",
+ "nanoid",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tokio",
+ "tokio-util",
+ "tower",
+ "tower-http",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "uuid",
+ "walkdir",
+]
+
+[[package]]
+name = "mephotos-core"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "chrono",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
+name = "mephotos-db"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "chrono",
+ "hex",
+ "mephotos-core",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "mephotos-media"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "fast_image_resize",
+ "image",
+ "kamadak-exif",
+ "mephotos-core",
+ "serde",
+ "serde_json",
+ "thumbhash",
+ "tracing",
+ "webp",
+]
+
+[[package]]
+name = "mephotos-ml"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "image",
+ "mephotos-core",
+ "ort",
+ "reqwest",
+ "reverse_geocoder",
+ "serde",
+ "serde_json",
+ "tokenizers",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "mephotos-storage"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "blake3",
+ "bytes",
+ "futures-util",
+ "mephotos-core",
+ "serde",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "mephotos-worker"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bytes",
+ "chrono",
+ "dotenvy",
+ "futures-util",
+ "mephotos-core",
+ "mephotos-db",
+ "mephotos-media",
+ "mephotos-ml",
+ "mephotos-storage",
+ "mime_guess",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "walkdir",
+ "zip",
+]
+
+[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2202,148 +2344,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "mephotos-api"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "argon2",
- "axum",
- "base64 0.22.1",
- "bytes",
- "chrono",
- "dotenvy",
- "futures-util",
- "hex",
- "jsonwebtoken",
- "mime_guess",
- "nanoid",
- "mephotos-core",
- "mephotos-db",
- "mephotos-ml",
- "mephotos-storage",
- "mephotos-worker",
- "reqwest",
- "serde",
- "serde_json",
- "sqlx",
- "tokio",
- "tokio-util",
- "tower",
- "tower-http",
- "tracing",
- "tracing-subscriber",
- "url",
- "uuid",
- "walkdir",
-]
-
-[[package]]
-name = "mephotos-core"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "serde",
- "serde_json",
- "sqlx",
- "thiserror",
- "uuid",
-]
-
-[[package]]
-name = "mephotos-db"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "chrono",
- "hex",
- "mephotos-core",
- "serde",
- "serde_json",
- "sqlx",
- "tokio",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "mephotos-media"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "fast_image_resize",
- "image",
- "kamadak-exif",
- "mephotos-core",
- "serde",
- "serde_json",
- "thumbhash",
- "tracing",
- "webp",
-]
-
-[[package]]
-name = "mephotos-ml"
-version = "0.1.0"
-dependencies = [
- "futures-util",
- "image",
- "ort",
- "mephotos-core",
- "reqwest",
- "reverse_geocoder",
- "serde",
- "serde_json",
- "tokenizers",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "mephotos-storage"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "blake3",
- "bytes",
- "futures-util",
- "mephotos-core",
- "serde",
- "tokio",
- "tokio-util",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "mephotos-worker"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "bytes",
- "chrono",
- "dotenvy",
- "futures-util",
- "mime_guess",
- "mephotos-core",
- "mephotos-db",
- "mephotos-media",
- "mephotos-ml",
- "mephotos-storage",
- "reqwest",
- "serde",
- "serde_json",
- "sqlx",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "uuid",
- "walkdir",
- "zip",
 ]
 
 [[package]]
