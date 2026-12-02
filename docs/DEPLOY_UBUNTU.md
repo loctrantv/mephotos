@@ -23,7 +23,7 @@ Các biến chính:
 - `HOST_PGDATA_DIR=/opt/mephotos/data/pgdata`
 - `HOST_ML_CACHE_DIR=/opt/mephotos/data/ml_cache`
 - `HOST_IMPORT_DIR=/opt/mephotos/data/import` *(chép file `.zip` Google Takeout vào đây để nhập trực tiếp từ đĩa)*
-- `POSTGRES_PASSWORD=...`
+- `POSTGRES_PASSWORD=...` *(được dùng ký tự đặc biệt)*; `POSTGRES_PORT` nếu muốn đổi cổng Postgres; `POSTGRES_HOST` nếu dùng Postgres bên ngoài thay cho container đi kèm
 - `ML_THREADS=2`, `WORKER_CONCURRENCY=2`
 
 ### 2. Khởi chạy Docker

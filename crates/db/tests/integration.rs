@@ -3,10 +3,11 @@ use mephotos_db::{job_repo, media_repo, settings_repo};
 
 #[tokio::test]
 async fn db_setup_upload_dedup_timeline_and_skip_locked() {
-    let Ok(database_url) = std::env::var("DATABASE_URL") else {
-        eprintln!("Skipping DB integration test: DATABASE_URL not set");
+    if std::env::var("POSTGRES_HOST").is_err() {
+        eprintln!("Skipping DB integration test: POSTGRES_HOST not set");
         return;
-    };
+    }
+    let database_url = mephotos_core::config::database_url_from_env().expect("database url");
 
     let pool = mephotos_db::create_pool(&database_url).await.expect("connect");
     mephotos_db::run_migrations(&pool).await.expect("migrations");

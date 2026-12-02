@@ -8,6 +8,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-mephotos}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mephotos_change_me}
       POSTGRES_DB: ${POSTGRES_DB:-mephotos}
+      PGPORT: ${POSTGRES_PORT:-5432}
     volumes:
       - ${HOST_PGDATA_DIR:-./data/pgdata}:/var/lib/postgresql/data
     healthcheck:
@@ -25,7 +26,11 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-mephotos}:${POSTGRES_PASSWORD:-mephotos_change_me}@postgres:5432/${POSTGRES_DB:-mephotos}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_USER: ${POSTGRES_USER:-mephotos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mephotos_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-mephotos}
       LOCAL_STORAGE_PATH: /data/storage
       IMPORT_DIR: /data/import
       ML_CACHE_DIR: /cache

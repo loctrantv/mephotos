@@ -22,10 +22,56 @@ pub struct AppConfig {
     pub face_match_threshold: f64,
 }
 
+/// Build the PostgreSQL connection URL from `POSTGRES_HOST`, `POSTGRES_PORT`,
+/// `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`.
+/// User, password and database name are percent-encoded, so any character is allowed.
+pub fn database_url_from_env() -> Result<String, AppError> {
+    let var = |name: &str, default: &str| {
+        env::var(name)
+            .ok()
+            .map(|v| v.trim().to_string())
+            .filter(|v| !v.is_empty())
+            .unwrap_or_else(|| default.to_string())
+    };
+
+    let host = var("POSTGRES_HOST", "localhost");
+    let port: u16 = var("POSTGRES_PORT", "5432")
+        .parse()
+        .map_err(|_| AppError::Internal("POSTGRES_PORT must be a number (1-65535)".to_string()))?;
+    let user = var("POSTGRES_USER", "mephotos");
+    let password = env::var("POSTGRES_PASSWORD").unwrap_or_default();
+    let db = var("POSTGRES_DB", "mephotos");
+
+    Ok(build_database_url(&host, port, &user, &password, &db))
+}
+
+fn build_database_url(host: &str, port: u16, user: &str, password: &str, db: &str) -> String {
+    let user = percent_encode(user);
+    let db = percent_encode(db);
+    if password.is_empty() {
+        format!("postgres://{user}@{host}:{port}/{db}")
+    } else {
+        let password = percent_encode(password);
+        format!("postgres://{user}:{password}@{host}:{port}/{db}")
+    }
+}
+
+fn percent_encode(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for b in input.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => {
+                out.push(b as char)
+            }
+            _ => out.push_str(&format!("%{b:02X}")),
+        }
+    }
+    out
+}
+
 impl AppConfig {
     pub fn from_env() -> Result<Self, AppError> {
-        let database_url = env::var("DATABASE_URL")
-            .map_err(|_| AppError::Internal("DATABASE_URL is not set".to_string()))?;
+        let database_url = database_url_from_env()?;
 
         let local_storage_path = env::var("LOCAL_STORAGE_PATH")
             .unwrap_or_else(|_| "/data/storage".to_string())
@@ -108,5 +154,26 @@ impl AppConfig {
             ml_threads,
             face_match_threshold,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::build_database_url;
+
+    #[test]
+    fn builds_url_and_encodes_special_characters() {
+        assert_eq!(
+            build_database_url("postgres", 5432, "mephotos", "secret", "mephotos"),
+            "postgres://mephotos:secret@postgres:5432/mephotos"
+        );
+        assert_eq!(
+            build_database_url("db.local", 6543, "me", "p@ss:w/rd#?", "photos"),
+            "postgres://me:p%40ss%3Aw%2Frd%23%3F@db.local:6543/photos"
+        );
+        assert_eq!(
+            build_database_url("localhost", 5432, "me", "", "photos"),
+            "postgres://me@localhost:5432/photos"
+        );
     }
 }

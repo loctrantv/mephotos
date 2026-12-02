@@ -88,7 +88,7 @@ Mở trình duyệt và làm theo **Setup Wizard** để tạo tài khoản qu�
 ## Phát triển
 
 ```bash
-# Backend (cần PostgreSQL có pgvector và biến DATABASE_URL)
+# Backend (cần PostgreSQL có pgvector, cấu hình qua các biến POSTGRES_* trong .env)
 cargo run --bin mephotos-api
 
 # Chạy test tích hợp với Postgres tạm trong Docker
@@ -101,7 +101,8 @@ Toàn bộ biến môi trường được mô tả trong [.env.example](.env.exa
 
 | Biến | Ý nghĩa |
 | --- | --- |
-| `DATABASE_URL` | Chuỗi kết nối PostgreSQL |
+| `POSTGRES_HOST`, `POSTGRES_PORT` | Địa chỉ và cổng PostgreSQL (mặc định container `postgres`, cổng `5432`) |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Tài khoản và tên database |
 | `HOST_STORAGE_DIR` | Thư mục lưu ảnh trên máy chủ |
 | `ML_ENABLED`, `ML_THREADS` | Bật/tắt AI và số luồng dùng cho AI |
 | `WORKER_CONCURRENCY` | Số job xử lý song song |

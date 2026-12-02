@@ -15,9 +15,7 @@ edition = "2024"
 version = "0.1.0"
 authors = ["mephotos contributors"]
 repository = "https://github.com/loctrantv/mephotos"
-description = "Self-hosted personal photo library written in Rust"
 license = "MIT"
-homepage = "https://github.com/loctrantv/mephotos"
 
 [workspace.dependencies]
 # Async runtime & HTTP

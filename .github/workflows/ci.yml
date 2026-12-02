@@ -28,7 +28,11 @@ jobs:
           --health-timeout 5s
           --health-retries 15
     env:
-      DATABASE_URL: postgres://mephotos:mephotos_test@localhost:5432/mephotos_test
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: mephotos
+      POSTGRES_PASSWORD: mephotos_test
+      POSTGRES_DB: mephotos_test
       CARGO_TERM_COLOR: always
     steps:
       - uses: actions/checkout@v4
