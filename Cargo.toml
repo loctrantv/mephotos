@@ -45,7 +45,7 @@ fast_image_resize = { version = "5", features = ["image"] }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff"] }
 webp = "0.3"
 argon2 = "0.5"
-jsonwebtoken = "9"
+jsonwebtoken = "12"
 nanoid = "0.4"
 hex = "0.4"
 base64 = "0.22"
