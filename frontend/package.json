@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/be-vietnam-pro": "^5.2.5",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/bricolage-grotesque": "^5.2.5",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.487.0",
